@@ -37,6 +37,8 @@ class PbikAppConfig @Inject() (configuration: Configuration) {
   lazy val timeout: Int          = configuration.get[Int]("timeout.timeout")
   lazy val timeoutCountdown: Int = configuration.get[Int]("timeout.countdown")
 
+  lazy val mpbikPhase3Toggle: Boolean = configuration.get[Boolean]("toggle.mpbik3")
+
   lazy val host: String                        = configuration.getOptional[String]("host").getOrElse("")
   lazy val loginCallbackUrl: String            = configuration.get[String]("microservice.auth.login-callback.url")
   private lazy val loginPath: String           = configuration.get[String]("microservice.auth.login_path")

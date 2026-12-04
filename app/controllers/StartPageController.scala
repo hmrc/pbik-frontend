@@ -16,6 +16,7 @@
 
 package controllers
 
+import config.PbikAppConfig
 import controllers.actions.{AuthAction, NoSessionCheckAction}
 import play.api.Logging
 import play.api.i18n.I18nSupport
@@ -23,7 +24,7 @@ import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.controller.WithUrlEncodedOnlyFormBinding
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import utils.ControllersReferenceData
-import views.html.StartPage
+import views.html.{StartPage, StartPageMpbik3}
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -34,7 +35,9 @@ class StartPageController @Inject() (
   authenticate: AuthAction,
   noSessionCheck: NoSessionCheckAction,
   controllersReferenceData: ControllersReferenceData,
-  startPageView: StartPage
+  startPageView: StartPage,
+  startPageMpbik3View: StartPageMpbik3,
+  pbikAppConfig: PbikAppConfig
 )(implicit val ec: ExecutionContext)
     extends FrontendController(cc)
     with I18nSupport
@@ -42,8 +45,11 @@ class StartPageController @Inject() (
     with WithUrlEncodedOnlyFormBinding {
 
   def onPageLoad: Action[AnyContent] = (authenticate andThen noSessionCheck).async { implicit request =>
-    val resultFuture: Future[Result] =
+    val resultFuture: Future[Result] = if (pbikAppConfig.mpbikPhase3Toggle) {
+      Future.successful(Ok(startPageMpbik3View(controllersReferenceData.yearRange)))
+    } else {
       Future.successful(Ok(startPageView()))
+    }
     controllersReferenceData.responseErrorHandler(resultFuture)
   }
 }
