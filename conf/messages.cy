@@ -74,6 +74,7 @@ Service.errorSummary.heading = Mae problem
 
 StartPage.heading.organisation = Talu buddiannau a threuliau drwy’r gyflogres
 StartPage.p1.organisation = Defnyddiwch y gwasanaeth hwn i gofrestru buddiannau a threuliau y byddwch yn eu trethu trwy gyflogres.
+StartPageMPBIK3.p1.organisation = Use this service to tell HMRC that you will tax the following benefits through payroll from 6 April {0}:
 StartPage.p2.organisation = Gallwch hefyd ddefnyddio’r gwasanaeth hwn i wneud y canlynol:
 StartPage.p3.organisation = eithrio cyflogeion rhag cael buddiant ar gyfer y flwyddyn dreth bresennol neu’r flwyddyn dreth nesaf
 StartPage.p4.organisation = ychwanegu cyflogai yn ôl at fuddiant ar gyfer blwyddyn dreth nesaf

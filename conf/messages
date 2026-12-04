@@ -107,6 +107,25 @@ StartPage.p10.link.text.agent = you must now report the values of these benefits
 StartPage.link.agent = Start now
 
 #*************************************************************
+# Start Page MPBIK3
+#*************************************************************
+
+StartPageMPBIK3.p1.organisation = Use this service to tell HMRC that you will tax the following benefits through payroll from 6 April {0}:
+StartPageMPBIK3.p2.organisation = If you have previously registered loans or accommodation to tax through payroll, you can also use this service to:
+StartPageMPBIK3.p3.organisation = If you have previously registered other benefits and expenses using this service you can:
+StartPageMPBIK3.p4.organisation = Other benefits that you offer to employees no longer need to be registered using this service. You must now report the value of these benefits and expenses in real time
+StartPageMPBIK3.bullet1 = loans
+StartPageMPBIK3.bullet2 = accommodation
+StartPageMPBIK3.bullet3 = exclude employees from loans or accommodation for the current or next tax year
+StartPageMPBIK3.bullet4 = add an employee back to loans or accommodation for next tax year
+StartPageMPBIK3.bullet5.organisation = tell HMRC that you are no longer taxing loans or accommodation through payroll
+StartPageMPBIK3.bullet6 = view which benefits and expenses you registered
+StartPageMPBIK3.bullet7 = exclude employees from those benefits and expenses for the current tax year
+
+StartPageMPBIK3.youcan = You can
+StartPageMPBIK3.link.text = find out how to report the values of these benefits and expenses in real time (opens in a new window or tab)
+
+#*************************************************************
 # Payrolling Summary
 #*************************************************************
 

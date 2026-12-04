@@ -1,0 +1,68 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import views.templatemodels.PageTitle
+
+@this(govukLayoutWrapper: GovukLayoutWrapper, pageTitleHeading: components.PageTitleHeading)
+
+@(
+taxYearRange: TaxYearRange
+)(implicit request: AuthenticatedRequest[?], messages: Messages)
+
+@govukLayoutWrapper(PageTitle(messages("StartPage.heading." + request.userType)), showBackLink = true) {
+
+        @pageTitleHeading(messages("StartPage.heading." + request.userType))
+
+        <p class="govuk-body">@messages("StartPageMPBIK3.p1." + request.userType, s"${taxYearRange.cy}")</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+            <li>@messages("StartPageMPBIK3.bullet1")</li>
+            <li>@messages("StartPageMPBIK3.bullet2")</li>
+        </ul>
+
+        <p class="govuk-body">@messages("StartPageMPBIK3.p2." + request.userType)</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+            <li>@messages("StartPageMPBIK3.bullet3")</li>
+            <li>@messages("StartPageMPBIK3.bullet4")</li>
+            <li>@messages("StartPageMPBIK3.bullet5." + request.userType)</li>
+        </ul>
+
+        <p class="govuk-body">@messages("StartPageMPBIK3.p3." + request.userType)</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+            <li>@messages("StartPageMPBIK3.bullet6")</li>
+            <li>@messages("StartPageMPBIK3.bullet7")</li>
+        </ul>
+
+        <p class="govuk-body">@messages("StartPageMPBIK3.p4." + request.userType)</p>
+
+        <p class="govuk-body">
+            @messages("StartPageMPBIK3.youcan")
+            <a class="govuk-link" target="_blank" rel="noopener noreferrer" href = "https://www.gov.uk/guidance/draft-guidance-and-legislation-to-aid-preparation-for-reporting-benefits-in-kind-in-real-time/how-to-report-a-benefit-in-kind-in-real-time">
+                @messages("StartPageMPBIK3.link.text")
+            </a>
+            .
+        </p>
+
+        <a href="@routes.HomePageController.onPageLoad" role="button" class="govuk-button govuk-button--start" data-module="govuk-button" id="start-link">
+            @messages("StartPage.link." + request.userType)
+            <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" />
+            </svg>
+        </a>
+
+}
