@@ -38,6 +38,7 @@ Service.back.cancel = Yn ôl i’ch crynodeb
 Service.back.excluded = Yn ôl i’ch cyflogeion sydd wedi’u heithrio
 Service.back.yta = Yn ôl i’ch cyfrif treth
 Service.back.ecl = Yn ôl i’r rhestr o gleientiaid TWE
+Service.back.cl = Yn ôl i’ch rhestr o gleientiaid
 
 Service.paye.label = Cyfeirnod TWE y cyflogwr:
 
@@ -105,6 +106,36 @@ StartPage.p9.agent = yswiriant meddygol a deintyddol preifat
 StartPage.p10.agent = Os yw’ch cleient yn cynnig y buddiannau hyn i gyflogeion,
 StartPage.p10.link.text.agent = rhaid i chi nawr roi gwybod beth yw gwerth y buddiannau a’r treuliau hyn mewn amser real (yn agor ffenestr neu dab newydd)
 StartPage.link.agent = Dechrau nawr
+
+#*************************************************************
+# Start Page MPBIK3
+#*************************************************************
+
+StartPageMPBIK3.p1.organisation = Defnyddiwch y gwasanaeth hwn i roi gwybod i CThEF y byddwch chi’n trethu’r buddiannau canlynol drwy’r gyflogres o 6 Ebrill {0} ymlaen:
+StartPageMPBIK3.p2.organisation = Os ydych chi eisoes wedi cofrestru benthyciadau neu lety i’w trethu drwy’r gyflogres, gallwch chi hefyd ddefnyddio’r gwasanaeth hwn i wneud y canlynol:
+StartPageMPBIK3.p3.organisation = Os ydych chi eisoes wedi cofrestru buddiannau a threuliau eraill drwy ddefnyddio’r gwasanaeth hwn, gallwch chi wneud y canlynol:
+StartPageMPBIK3.p4.organisation = Erbyn hyn, does dim rhaid i chi gofrestru’r buddiannau eraill rydych chi’n eu cynnig i’ch cyflogeion drwy ddefnyddio’r gwasanaeth hwn. Mae’n rhaid i chi nawr roi gwybod beth yw gwerth y buddiannau a’r treuliau hyn mewn amser real.
+
+StartPageMPBIK3.p1.agent = Defnyddiwch y gwasanaeth hwn i roi gwybod i CThEF y byddwch chi’n trethu’r buddiannau canlynol drwy gyflogres eich cleient o 6 Ebrill {0} ymlaen:
+StartPageMPBIK3.p2.agent = Os ydych chi eisoes wedi cofrestru benthyciadau neu lety i’w trethu drwy’r gyflogres, gallwch chi hefyd ddefnyddio’r gwasanaeth hwn i wneud y canlynol:
+StartPageMPBIK3.p3.agent = Os ydych chi neu’ch cleient eisoes wedi cofrestru buddiannau a threuliau eraill drwy ddefnyddio’r gwasanaeth hwn, gallwch chi wneud y canlynol:
+StartPageMPBIK3.p4.agent = Erbyn hyn, does dim rhaid i chi gofrestru’r buddiannau eraill y mae eich cleient yn eu cynnig i’w gyflogeion drwy ddefnyddio’r gwasanaeth hwn. Mae’n rhaid i chi nawr roi gwybod beth yw gwerth y buddiannau a’r treuliau hyn mewn amser real.
+
+StartPageMPBIK3.bullet1 = benthyciadau
+StartPageMPBIK3.bullet2 = llety
+StartPageMPBIK3.bullet3 = eithrio cyflogeion rhag benthyciadau neu lety ar gyfer y flwyddyn dreth bresennol neu’r un nesaf
+StartPageMPBIK3.bullet4 = ychwanegu cyflogai yn ôl at fenthyciadau neu lety ar gyfer y flwyddyn dreth nesaf
+
+StartPageMPBIK3.bullet5.organisation = rhoi gwybod i CThEF nad ydych chi bellach yn trethu benthyciadau neu lety drwy’r gyflogres
+StartPageMPBIK3.bullet5.agent = rhoi gwybod i CThEF nad yw’ch cleient bellach yn trethu benthyciadau neu lety drwy’r gyflogres
+
+StartPageMPBIK3.bullet6.organisation = bwrw golwg dros y buddiannau a’r treuliau rydych chi wedi’u cofrestru
+StartPageMPBIK3.bullet6.agent = bwrw golwg dros y buddiannau a’r treuliau sydd wedi’u cofrestru i’w trethu drwy gyflogres eich cleient
+
+StartPageMPBIK3.bullet7 = eithrio cyflogeion rhag y buddiannau a threuliau hynny ar gyfer y flwyddyn dreth bresennol
+
+StartPageMPBIK3.youcan = Gallwch chi
+StartPageMPBIK3.link.text = ddysgu sut i roi gwybod beth yw gwerth y buddiannau a’r treuliau hyn mewn amser real (yn agor ffenestr neu dab newydd)
 
 #*************************************************************
 # Payrolling Summary
