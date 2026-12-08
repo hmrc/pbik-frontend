@@ -40,6 +40,7 @@
         showBackLink: Boolean = true,
         showYTABackLink: Boolean = false,
         showECLBackLink: Boolean = false,
+        showCLBackLink: Boolean = false,
         globalPageLayoutStyle: String = "govuk-grid-column-two-thirds",
         additionalCSS: Option[Html] = None,
 )(contentBlock: Html)(implicit request: RequestHeader, messages: Messages)
@@ -66,7 +67,7 @@
 @beforeContentBlock = {
     @if(showBackLink && !showYTABackLink && !showECLBackLink) {
         @govukBackLink(BackLink(
-            content = Text(messages("Service.back")),
+            content = Text(messages(if(showCLBackLink){"Service.back.cl"}else{"Service.back"})),
             attributes = Map("id" -> "back-link")
         ))
         <script @{CSPNonce.attr}>

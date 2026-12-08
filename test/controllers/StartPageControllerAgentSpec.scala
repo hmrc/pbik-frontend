@@ -61,23 +61,43 @@ class StartPageControllerAgentSpec extends FakePBIKApplication {
     ".onPageLoad" must {
 
       "return OK and the correct view for a GET with Start Now Button - English" in {
-        val result = startPageController.onPageLoad.apply(agentRequest)
+        if (pbikAppConfig.mpbikPhase3Toggle) {
+          val result = startPageController.onPageLoad.apply(agentRequest)
 
-        status(result) mustEqual OK
-        contentAsString(result) must include(messages("StartPage.heading." + agentRequest.userType))
-        contentAsString(result) must include(messages("StartPage.p5." + agentRequest.userType))
-        contentAsString(result) must include(messages("StartPage.inset.link.text." + agentRequest.userType))
+          status(result) mustEqual OK
+          contentAsString(result) must include(messages("StartPage.heading." + agentRequest.userType))
+          contentAsString(result) must include(messages("StartPageMPBIK3.bullet5." + agentRequest.userType))
+          contentAsString(result) must include(messages("StartPageMPBIK3.link.text"))
+        } else {
+          val result = startPageController.onPageLoad.apply(agentRequest)
+
+          status(result) mustEqual OK
+          contentAsString(result) must include(messages("StartPage.heading." + agentRequest.userType))
+          contentAsString(result) must include(messages("StartPage.p5." + agentRequest.userType))
+          contentAsString(result) must include(messages("StartPage.inset.link.text." + agentRequest.userType))
+        }
       }
 
       "return OK and the correct view for a GET with Start Now Button - Welsh" in {
-        val result = startPageController.onPageLoad.apply(agentRequestWelsh)
+        if (pbikAppConfig.mpbikPhase3Toggle) {
+          val result = startPageController.onPageLoad.apply(agentRequestWelsh)
 
-        status(result) mustEqual OK
-        contentAsString(result) must include(cyMessages("StartPage.heading." + agentRequestWelsh.userType))
-        contentAsString(result) must include(cyMessages("StartPage.p5." + agentRequestWelsh.userType))
-        contentAsString(result) must include(
-          cyMessages("StartPage.inset.link.text." + agentRequestWelsh.userType)
-        )
+          status(result) mustEqual OK
+          contentAsString(result) must include(cyMessages("StartPage.heading." + agentRequestWelsh.userType))
+          contentAsString(result) must include(cyMessages("StartPageMPBIK3.bullet5." + agentRequestWelsh.userType))
+          contentAsString(result) must include(
+            cyMessages("StartPageMPBIK3.link.text")
+          )
+        } else {
+          val result = startPageController.onPageLoad.apply(agentRequestWelsh)
+
+          status(result) mustEqual OK
+          contentAsString(result) must include(cyMessages("StartPage.heading." + agentRequestWelsh.userType))
+          contentAsString(result) must include(cyMessages("StartPage.p5." + agentRequestWelsh.userType))
+          contentAsString(result) must include(
+            cyMessages("StartPage.inset.link.text." + agentRequestWelsh.userType)
+          )
+        }
       }
     }
   }
