@@ -68,8 +68,14 @@ class ManageRegistrationController @Inject() (
       val staticDataRequest =
         registrationService.generateViewForBikRegistrationSelection(
           controllersReferenceData.yearRange.cy,
-          generateViewBasedOnFormItems =
-            nextTaxYearBenefitView(_, additive = true, controllersReferenceData.yearRange, _, _, _)
+          generateViewBasedOnFormItems = nextTaxYearBenefitView(
+            _,
+            additive = true,
+            controllersReferenceData.yearRange,
+            _,
+            _,
+            _
+          ) // the list is not correct
         )
       controllersReferenceData.responseErrorHandler(staticDataRequest)
     }

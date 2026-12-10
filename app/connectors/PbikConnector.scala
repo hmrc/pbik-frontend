@@ -104,7 +104,7 @@ class PbikConnector @Inject() (
           case _           =>
             Future.failed(new GenericServerErrorException("Failed to get available BIKs, status: " + response.status))
         }
-      }
+      } // todo discuss if we want to keep this one or get rid of it
 
   def getAllExcludedEiLPersonForBik(iabdType: IabdType, empRef: EmpRef, year: Int)(implicit
     hc: HeaderCarrier

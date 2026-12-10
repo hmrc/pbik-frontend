@@ -26,13 +26,15 @@ import javax.inject.{Inject, Singleton}
 @Singleton
 class PbikAppConfig @Inject() (configuration: Configuration) {
 
-  private lazy val basGatewayHost: String    = configuration.get[String]("microservice.auth.bas-gateway.host")
-  lazy val maximumExclusions: Int            = configuration.get[Int]("pbik.exclusions.maximum")
-  lazy val exclusionsAllowed: Boolean        = configuration.get[Boolean]("pbik.enabled.eil")
-  lazy val biksNotSupported: Set[IabdType]   =
+  private lazy val basGatewayHost: String        = configuration.get[String]("microservice.auth.bas-gateway.host")
+  lazy val maximumExclusions: Int                = configuration.get[Int]("pbik.exclusions.maximum")
+  lazy val exclusionsAllowed: Boolean            = configuration.get[Boolean]("pbik.enabled.eil")
+  lazy val biksNotSupported: Set[IabdType]       =
     configuration.get[Seq[Int]]("pbik.unsupported.biks.cy1").map(IabdType(_)).toSet
-  lazy val biksDecommissioned: Set[IabdType] =
+  lazy val biksDecommissioned: Set[IabdType]     =
     configuration.get[Seq[Int]]("pbik.decommissioned.biks").map(IabdType(_)).toSet
+  lazy val availableMpbik3Cy1Biks: Set[IabdType] =
+    configuration.get[Seq[Int]]("pbik.available.biks.cy1.mpbik3").map(IabdType(_)).toSet
 
   lazy val timeout: Int          = configuration.get[Int]("timeout.timeout")
   lazy val timeoutCountdown: Int = configuration.get[Int]("timeout.countdown")
