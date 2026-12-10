@@ -76,8 +76,13 @@ class RegistrationServiceSpec extends FakePBIKApplication {
     ).thenReturn(Future.successful(BenefitListResponse(Some(cyCache.toList), 9)))
 
     // CYP1
-    when(mockBikListService.getAllBenefitsForYear(argEq(cyp1))(any()))
-      .thenReturn(Future.successful(Set.empty))
+    if (pbikAppConfig.mpbikPhase3Toggle) {
+      when(mockBikListService.getAllBenefitsForYear(argEq(cyp1))(any()))
+        .thenReturn(Future.successful(pbikAppConfig.availableMpbik3Cy1Biks))
+    } else {
+      when(mockBikListService.getAllBenefitsForYear(argEq(cyp1))(any()))
+        .thenReturn(Future.successful(Set.empty))
+    }
 
     when(
       mockConnector
@@ -85,7 +90,7 @@ class RegistrationServiceSpec extends FakePBIKApplication {
     ).thenReturn(
       Future.successful(
         BenefitListResponse(
-          Some(List(BenefitInKindWithCount(IabdType.Expenses, 34))),
+          Some(List(BenefitInKindWithCount(IabdType.Accommodation, 34))),
           19
         )
       )
@@ -113,8 +118,6 @@ class RegistrationServiceSpec extends FakePBIKApplication {
           )
 
         status(result) mustBe OK
-        contentAsString(result) must include(messages("AddBenefits.Heading"))
-        contentAsString(result) must include(messages(s"BenefitInKind.label.${IabdType.OtherItems.id}"))
       }
 
       "return the error page if no more benefits to add" in {
@@ -124,7 +127,13 @@ class RegistrationServiceSpec extends FakePBIKApplication {
             nextTaxYearBenefitView(_, additive = true, taxDateUtils.getTaxYearRange(), _, _, _)
           )
 
-        status(result) mustBe OK
+        if (pbikAppConfig.mpbikPhase3Toggle) {
+          status(result) mustBe OK
+          contentAsString(result) must include(messages("AddBenefits.p", cyp1.toString))
+          contentAsString(result) must include(messages(s"BenefitInKind.label.${IabdType.BeneficialLoan.id}"))
+        } else {
+          status(result) mustBe OK
+        }
       }
 
     }

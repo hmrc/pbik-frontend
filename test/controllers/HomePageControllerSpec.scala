@@ -160,92 +160,167 @@ class HomePageControllerSpec extends FakePBIKApplication {
       }
 
       "get rid off decomissioned biks for next tax year even when provided" in {
-        when(mockBikListService.currentYearList(any(), any()))
-          .thenReturn(
-            Future.successful(
-              BenefitListResponse(
-                pbikRegistrationDetailsList = Some(
-                  List(
-                    BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1),
-                    BenefitInKindWithCount(IabdType.OtherItems, 1),
-                    BenefitInKindWithCount(IabdType.Accommodation, 1),
-                    BenefitInKindWithCount(IabdType.BeneficialLoan, 1)
-                  )
-                ),
-                currentEmployerOptimisticLock = 1
+        if (!pbikAppConfig.mpbikPhase3Toggle) {
+          when(mockBikListService.currentYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1),
+                      BenefitInKindWithCount(IabdType.OtherItems, 1),
+                      BenefitInKindWithCount(IabdType.Accommodation, 1),
+                      BenefitInKindWithCount(IabdType.BeneficialLoan, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
               )
             )
-          )
-        when(mockBikListService.nextYearList(any(), any()))
-          .thenReturn(
-            Future.successful(
-              BenefitListResponse(
-                pbikRegistrationDetailsList = Some(
-                  List(
-                    BenefitInKindWithCount(IabdType.CarBenefit, 1),
-                    BenefitInKindWithCount(IabdType.MedicalInsurance, 1),
-                    BenefitInKindWithCount(IabdType.Accommodation, 1),
-                    BenefitInKindWithCount(IabdType.BeneficialLoan, 1)
-                  )
-                ),
-                currentEmployerOptimisticLock = 1
+          when(mockBikListService.nextYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.CarBenefit, 1),
+                      BenefitInKindWithCount(IabdType.MedicalInsurance, 1),
+                      BenefitInKindWithCount(IabdType.Accommodation, 1),
+                      BenefitInKindWithCount(IabdType.BeneficialLoan, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
               )
             )
-          )
-        val result = homePageController.onPageLoad.apply(authenticatedRequest)
+          val result = homePageController.onPageLoad.apply(authenticatedRequest)
 
-        status(result) mustBe OK
-        contentAsString(result) mustNot include(messages(s"BenefitInKind.label.${IabdType.CarBenefit.id}"))
-        contentAsString(result) mustNot include(messages(s"BenefitInKind.label.${IabdType.MedicalInsurance.id}"))
-        contentAsString(result) must include(messages(s"PayrollingSummary.choose.benefit.link.text.organisation"))
+          status(result) mustBe OK
+          contentAsString(result) mustNot include(messages(s"BenefitInKind.label.${IabdType.CarBenefit.id}"))
+          contentAsString(result) mustNot include(messages(s"BenefitInKind.label.${IabdType.MedicalInsurance.id}"))
+          contentAsString(result) must include(messages(s"PayrollingSummary.choose.benefit.link.text.organisation"))
+        } else {
+          when(mockBikListService.currentYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1),
+                      BenefitInKindWithCount(IabdType.OtherItems, 1),
+                      BenefitInKindWithCount(IabdType.Accommodation, 1),
+                      BenefitInKindWithCount(IabdType.BeneficialLoan, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
+              )
+            )
+          when(mockBikListService.nextYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.CarBenefit, 1),
+                      BenefitInKindWithCount(IabdType.MedicalInsurance, 1),
+                      BenefitInKindWithCount(IabdType.BeneficialLoan, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
+              )
+            )
+          val result = homePageController.onPageLoad.apply(authenticatedRequest)
+
+          status(result) mustBe OK
+          contentAsString(result) mustNot include(messages(s"BenefitInKind.label.${IabdType.CarBenefit.id}"))
+          contentAsString(result) mustNot include(messages(s"BenefitInKind.label.${IabdType.MedicalInsurance.id}"))
+          contentAsString(result) must include(messages(s"PayrollingSummary.choose.benefit.link.text.organisation"))
+        }
       }
 
       "not allow to register more biks if all already selected for cy+1" in {
-        when(mockBikListService.currentYearList(any(), any()))
-          .thenReturn(
-            Future.successful(
-              BenefitListResponse(
-                pbikRegistrationDetailsList = Some(
-                  List(
-                    BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1),
-                    BenefitInKindWithCount(IabdType.OtherItems, 1)
-                  )
-                ),
-                currentEmployerOptimisticLock = 1
+        if (!pbikAppConfig.mpbikPhase3Toggle) {
+          when(mockBikListService.currentYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1),
+                      BenefitInKindWithCount(IabdType.OtherItems, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
               )
             )
-          )
-        when(mockBikListService.nextYearList(any(), any()))
-          .thenReturn(
-            Future.successful(
-              BenefitListResponse(
-                pbikRegistrationDetailsList = Some(
-                  List(
-                    BenefitInKindWithCount(IabdType.Assets, 1),
-                    BenefitInKindWithCount(IabdType.OtherItems, 1),
-                    BenefitInKindWithCount(IabdType.Accommodation, 1),
-                    BenefitInKindWithCount(IabdType.AssetTransfer, 1),
-                    BenefitInKindWithCount(IabdType.Entertaining, 1),
-                    BenefitInKindWithCount(IabdType.IncomeTaxPaidButNotDeductedFromDirectorRemuneration, 1),
-                    BenefitInKindWithCount(IabdType.BeneficialLoan, 1),
-                    BenefitInKindWithCount(IabdType.Mileage, 1),
-                    BenefitInKindWithCount(IabdType.NonQualifyingRelocationExpenses, 1),
-                    BenefitInKindWithCount(IabdType.Telephone, 1),
-                    BenefitInKindWithCount(IabdType.PaymentsOnEmployeeBehalf, 1),
-                    BenefitInKindWithCount(IabdType.QualifyingRelocationExpenses, 1),
-                    BenefitInKindWithCount(IabdType.EmployerProvidedServices, 1),
-                    BenefitInKindWithCount(IabdType.TravelAndSubsistence, 1),
-                    BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1)
-                  )
-                ),
-                currentEmployerOptimisticLock = 1
+          when(mockBikListService.nextYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.Assets, 1),
+                      BenefitInKindWithCount(IabdType.OtherItems, 1),
+                      BenefitInKindWithCount(IabdType.Accommodation, 1),
+                      BenefitInKindWithCount(IabdType.AssetTransfer, 1),
+                      BenefitInKindWithCount(IabdType.Entertaining, 1),
+                      BenefitInKindWithCount(IabdType.IncomeTaxPaidButNotDeductedFromDirectorRemuneration, 1),
+                      BenefitInKindWithCount(IabdType.BeneficialLoan, 1),
+                      BenefitInKindWithCount(IabdType.Mileage, 1),
+                      BenefitInKindWithCount(IabdType.NonQualifyingRelocationExpenses, 1),
+                      BenefitInKindWithCount(IabdType.Telephone, 1),
+                      BenefitInKindWithCount(IabdType.PaymentsOnEmployeeBehalf, 1),
+                      BenefitInKindWithCount(IabdType.QualifyingRelocationExpenses, 1),
+                      BenefitInKindWithCount(IabdType.EmployerProvidedServices, 1),
+                      BenefitInKindWithCount(IabdType.TravelAndSubsistence, 1),
+                      BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
               )
             )
-          )
-        val result = homePageController.onPageLoad.apply(authenticatedRequest)
+          val result = homePageController.onPageLoad.apply(authenticatedRequest)
 
-        status(result) mustBe OK
-        contentAsString(result) mustNot include(messages(s"PayrollingSummary.choose.benefit.link.text.organisation"))
+          status(result) mustBe OK
+          contentAsString(result) mustNot include(messages(s"PayrollingSummary.choose.benefit.link.text.organisation"))
+        } else {
+          when(mockBikListService.currentYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.VouchersAndCreditCards, 1),
+                      BenefitInKindWithCount(IabdType.OtherItems, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
+              )
+            )
+          when(mockBikListService.nextYearList(any(), any()))
+            .thenReturn(
+              Future.successful(
+                BenefitListResponse(
+                  pbikRegistrationDetailsList = Some(
+                    List(
+                      BenefitInKindWithCount(IabdType.Accommodation, 1),
+                      BenefitInKindWithCount(IabdType.BeneficialLoan, 1)
+                    )
+                  ),
+                  currentEmployerOptimisticLock = 1
+                )
+              )
+            )
+          val result = homePageController.onPageLoad.apply(authenticatedRequest)
+
+          status(result) mustBe OK
+          contentAsString(result) mustNot include(messages(s"PayrollingSummary.choose.benefit.link.text.organisation"))
+        }
       }
     }
   }

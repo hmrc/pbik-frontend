@@ -115,7 +115,11 @@ class HomePageController @Inject() (
         startTaxYear,
         currentYearList.getBenefitInKindWithCount,
         nextYearList,
-        nextYearList.size == filterDecommissionedIabdTypes(biksListOption).size
+        if (pbikAppConfig.mpbikPhase3Toggle) {
+          nextYearList.size == pbikAppConfig.availableMpbik3Cy1Biks.size
+        } else {
+          nextYearList.size == filterDecommissionedIabdTypes(biksListOption).size
+        }
       )
     )
     controllersReferenceData.responseErrorHandler(pageLoadFuture)

@@ -76,7 +76,6 @@ class RegistrationService @Inject() (
       // and after the NPS R38 config release, when it wont be. Therefore, aas this is a list, we remove the
       // decommissioned values ( if they exist ) and then add them back in
       hybridList = biksListOption.diff(decommissionedBikIds) ++ nonLegislationList ++ decommissionedBikList
-
     } yield result(
       hybridList,
       registeredListOption,
@@ -91,7 +90,11 @@ class RegistrationService @Inject() (
     iabdTypes.diff(pbikAppConfig.biksDecommissioned)
 
   private def filterDecommissioned(biks: List[BenefitInKindWithCount]): List[BenefitInKindWithCount] =
-    biks.filter(p => !pbikAppConfig.biksDecommissioned.contains(p.iabdType))
+    if (pbikAppConfig.mpbikPhase3Toggle) {
+      biks.filter(p => pbikAppConfig.availableMpbik3Cy1Biks.contains(p.iabdType))
+    } else {
+      biks.filter(p => !pbikAppConfig.biksDecommissioned.contains(p.iabdType))
+    }
 
   private def result(
     hybridList: Set[IabdType],
@@ -106,8 +109,22 @@ class RegistrationService @Inject() (
       Set[Int]
     ) => HtmlFormat.Appendable
   )(implicit request: AuthenticatedRequest[AnyContent]): Result = {
+
     val mergedData: RegistrationList      =
-      bikListUtils.removeMatches(hybridList, registeredListOption.getBenefitInKindWithCount.map(_.iabdType).toSet)
+      if (pbikAppConfig.mpbikPhase3Toggle) {
+        bikListUtils.removeMatches(
+          pbikAppConfig.availableMpbik3Cy1Biks,
+          registeredListOption.getBenefitInKindWithCount
+            .map(_.iabdType)
+            .toSet
+            .intersect(pbikAppConfig.availableMpbik3Cy1Biks)
+        )
+      } else {
+        bikListUtils.removeMatches(
+          hybridList,
+          registeredListOption.getBenefitInKindWithCount.map(_.iabdType).toSet
+        )
+      }
     val sortedMegedData: RegistrationList = bikListUtils.sortRegistrationsAlphabeticallyByLabels(mergedData)
 
     if (sortedMegedData.active.isEmpty) {
@@ -122,16 +139,29 @@ class RegistrationService @Inject() (
         )
       )
     } else {
-      Ok(
-        generateViewBasedOnFormItems(
-          formMappings.objSelectedForm.fill(sortedMegedData),
-          filterDecommissioned(registeredListOption.getBenefitInKindWithCount).size == filterDecommissionedIabdTypes(
-            biksListOption
-          ).size,
-          nonLegislationBiks.map(_.id),
-          pbikAppConfig.biksDecommissioned.map(_.id)
+      if (pbikAppConfig.mpbikPhase3Toggle) {
+        Ok(
+          generateViewBasedOnFormItems(
+            formMappings.objSelectedForm.fill(sortedMegedData),
+            filterDecommissioned(
+              registeredListOption.getBenefitInKindWithCount
+            ).size == pbikAppConfig.availableMpbik3Cy1Biks.size,
+            nonLegislationBiks.map(_.id),
+            pbikAppConfig.biksDecommissioned.map(_.id)
+          )
         )
-      )
+      } else {
+        Ok(
+          generateViewBasedOnFormItems(
+            formMappings.objSelectedForm.fill(sortedMegedData),
+            filterDecommissioned(registeredListOption.getBenefitInKindWithCount).size == filterDecommissionedIabdTypes(
+              biksListOption
+            ).size,
+            nonLegislationBiks.map(_.id),
+            pbikAppConfig.biksDecommissioned.map(_.id)
+          )
+        )
+      }
     }
   }
 
