@@ -70,8 +70,13 @@ class ManageRegistrationControllerSpec extends FakePBIKApplication {
     reset(mockConnector)
     reset(mockSessionService)
 
-    when(mockConnector.getAllAvailableBiks(anyInt())(any()))
-      .thenReturn(Future.successful(Right(cyBenefitTypes)))
+    if (pbikAppConfig.mpbikPhase3Toggle) { // estoy tirando ya todos los benefits aca
+      when(mockConnector.getAllAvailableBiks(anyInt())(any()))
+        .thenReturn(Future.successful(Right(BenefitTypes(pbikAppConfig.availableMpbik3Cy1Biks))))
+    } else {
+      when(mockConnector.getAllAvailableBiks(anyInt())(any()))
+        .thenReturn(Future.successful(Right(cyBenefitTypes)))
+    }
 
     when(
       mockConnector
@@ -81,17 +86,31 @@ class ManageRegistrationControllerSpec extends FakePBIKApplication {
         )(any(), any[AuthenticatedRequest[?]])
     ).thenReturn(Future.successful(OK))
 
-    when(
-      mockConnector
-        .getRegisteredBiks(
-          any(),
-          anyInt()
-        )(any())
-    ).thenReturn(
-      Future.successful(
-        BenefitListResponse(Some(cyBiks.toList.filter(_.iabdType.id >= IabdType.MedicalInsurance.id)), 44)
+    if (pbikAppConfig.mpbikPhase3Toggle) {
+      when(
+        mockConnector
+          .getRegisteredBiks(
+            any(),
+            anyInt()
+          )(any())
+      ).thenReturn(
+        Future.successful(
+          BenefitListResponse(Some(List(BenefitInKindWithCount(IabdType.BeneficialLoan, 2))), 44)
+        )
       )
-    )
+    } else {
+      when(
+        mockConnector
+          .getRegisteredBiks(
+            any(),
+            anyInt()
+          )(any())
+      ).thenReturn(
+        Future.successful(
+          BenefitListResponse(Some(cyBiks.toList.filter(_.iabdType.id >= IabdType.MedicalInsurance.id)), 44)
+        )
+      )
+    }
 
     when(mockSessionService.storeRegistrationList(any())(any())).thenReturn(Future.successful(PbikSession(sessionId)))
     when(mockSessionService.storeCYRegisteredBiks(any())(any())).thenReturn(Future.successful(PbikSession(sessionId)))
@@ -107,9 +126,15 @@ class ManageRegistrationControllerSpec extends FakePBIKApplication {
         val title = messages("AddBenefits.Heading.organisation")
         status(result) mustBe OK
         contentAsString(result) must include(title)
-        contentAsString(result) must include(
-          messages(s"BenefitInKind.label.${IabdType.EmployerProvidedServices.id}")
-        )
+        if (pbikAppConfig.mpbikPhase3Toggle) {
+          contentAsString(result) must include(
+            messages(s"BenefitInKind.label.${IabdType.Accommodation.id}")
+          ) // error page.nobenefitstoadd
+        } else {
+          contentAsString(result) must include(
+            messages(s"BenefitInKind.label.${IabdType.EmployerProvidedServices.id}")
+          )
+        }
       }
     }
 
@@ -359,7 +384,6 @@ class ManageRegistrationControllerSpec extends FakePBIKApplication {
     }
 
     "handle exceptions in updateBiksFutureAction and return internal server error" in {
-      // Mock sessionService to throw an exception instead
       when(mockSessionService.fetchPbikSession()(any()))
         .thenReturn(Future.failed(new RuntimeException("Service unavailable")))
 
